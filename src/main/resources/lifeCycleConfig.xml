@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans 
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config />
+    
+    <bean id="pizza" class="com.learningspring.lifecycle.Pizza" c:price="150"
+          init-method="hello" destroy-method="bye"/>
+    
+    <bean id="dosa" class="com.learningspring.lifecycle.Dosa" c:price="80"/>
+    
+    <bean id="burger" class="com.learningspring.lifecycle.Burger" c:price="50"/>
+</beans>

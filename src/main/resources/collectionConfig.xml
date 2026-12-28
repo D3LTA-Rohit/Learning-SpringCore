@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans 
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <bean id="students" class="com.learningspring.Students">
+        <property name="ids">
+            <set>
+                <value>1</value>
+                <value>2</value>
+                <value>3</value>
+                <value>4</value>
+                <value>4</value>
+            </set>
+        </property>
+        
+        <property name="names">
+            <list>
+                <value>Hippo</value>
+                <value>Duck</value>
+                <value>Cat</value>
+                <value>Dog</value>
+                <null/>
+            </list>
+        </property>
+        
+        <property name="sports">
+            <map>
+                <entry key="1" value="Swimming"/>
+                <entry key="2" value="Swimming"/>
+                <entry key="3" value="High Jump"/>
+                <entry key="4" value="Running"/>
+            </map>
+        </property>
+        
+        <property name="props">
+            <props>
+                <prop key="Id">null</prop>
+                <prop key="Password">null</prop>  
+            </props>
+        </property>
+    </bean>    
+        
+</beans>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans 
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:component-scan base-package="com.learningspring.annotations"/>
+    <context:property-placeholder location="vehicle.properties, employee.properties"/>
+
+    <!-- bean definitions here -->
+    <bean id="car" class="com.learningspring.Car" scope="singleton">
+        <!-- <constructor-arg ref="festivalDiscount" /> -->
+        <property name="discountService" ref="festivalDiscount"/>
+        <property name="brandName" value="Honda"/>
+        <property name="mrp" value="${car.mrp}"/>
+    </bean>
+
+    <bean id="bus" class="com.learningspring.Bus" 
+          p:brandName="TATA" 
+          p:mrp="${bus.mrp}"
+          p:discountService-ref="festivalDiscount">
+        
+        <!-- <constructor-arg ref="festivalDiscount" /> -->
+    </bean>
+
+    <bean id="festivalDiscount" class="com.learningspring.FestivalDiscount"/>
+</beans>

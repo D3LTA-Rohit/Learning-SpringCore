@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans 
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+    
+    <bean name="address1" class="com.learningspring.autowire.Address" 
+    c:city="Bhiwani" c:state="Haryana"/>
+    
+    <!-- <bean name="address" class="com.learningspring.autowire.Address" 
+    c:city="New Delhi" c:state="Delhi"/> -->
+    
+    <bean id="person" class="com.learningspring.autowire.Person" 
+    autowire="constructor" />
+</beans>
